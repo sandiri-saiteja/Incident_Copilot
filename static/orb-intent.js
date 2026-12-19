@@ -16,13 +16,13 @@ window.orbIntent = (() => {
 
   function intent(text, previous, now = new Date()) {
     const q = text.toLowerCase().replaceAll("’", "'").replace(/[.!?]+$/, "")
-      .replace(/^(?:hey |hi |hello )?(?:jarvis|ultron)[, ]+/, "")
+      .replace(/^(?:hey |hi |hello )?jarvis[, ]+/, "")
       .replace(/^(?:please |(?:can|could|would) you )?(?:please )?/, "")
-      .replace(/[, ]+(?:please|jarvis|ultron)$/, "").trim();
+      .replace(/[, ]+(?:please|jarvis)$/, "").trim();
     if (/^(?:open|show(?: me)?) (?:the )?(?:dashboard|console)$/.test(q))
       return { mode: "open" };
-    if (/^(?:hello|hey|hi|good morning|good afternoon|good evening)(?:,? (?:jarvis|ultron))?$|^who are you$|^what can you do$/.test(q))
-      return { mode: "general", reply: "Hi, I'm Ultron. Ask me a question, plan your day, check the time or ask about an incident. Say open the dashboard to see the console." };
+    if (/^(?:hello|hey|hi|good morning|good afternoon|good evening)(?:,? jarvis)?$|^who are you$|^what can you do$/.test(q))
+      return { mode: "general", reply: "Hi, I'm Jarvis. Ask me a question, plan your day, check the time or ask about an incident. Say open the dashboard to see the console." };
 
     const clock = q.match(/^(?:(?:what(?:'s| is)?|tell me(?: what)?|give me|show me|do you know(?: what)?) )?(?:the )?(?:current |local |today's )?(time and date|date and time|time|date|day)(?: it is| is it| is today| is it today| right now| now| today| at the moment)?(?: (?:in|at|for) (.+?))?(?: right now| now)?$/);
     const follow = previous === "clock" && q.match(/^(?:and|what about|how about) (?:in )?(.+)$/);

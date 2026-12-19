@@ -59,7 +59,7 @@ Your AI teammates:
 
 Active projects:
 - Guardian
-- Ultron
+- Jarvis
 
 Responsibilities:
 - Software development assistance

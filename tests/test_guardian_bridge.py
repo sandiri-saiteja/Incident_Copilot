@@ -18,7 +18,7 @@ from guardian_bridge import PREFIX, SYNC_PACKAGE, guardian_event, run
 
 class GuardianBridgeTests(unittest.TestCase):
     def test_forwards_only_the_expected_denial(self):
-        prefix = "GUARDIAN_ULTRON "
+        prefix = "GUARDIAN_JARVIS "
         denied = '{"event":"protected_test_record_denied","occurred_at":"2026-12-18T14:50:00Z"}'
         event = guardian_event(prefix + denied)
         self.assertEqual(event["kind"], "security")
@@ -105,7 +105,7 @@ class GuardianBridgeTests(unittest.TestCase):
             worker.start()
             try:
                 with (
-                    patch.dict(os.environ, ULTRON_INGEST_TOKEN="isolated-test-connector"),
+                    patch.dict(os.environ, JARVIS_INGEST_TOKEN="isolated-test-connector"),
                     patch("backend.live.alerts", store),
                     patch("guardian_bridge.subprocess.run",
                           return_value=SimpleNamespace(returncode=0, stdout="1234\n")) as pidof,

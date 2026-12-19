@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const intro = document.getElementById("ultron-intro");
+  const intro = document.getElementById("jarvis-intro");
   const form = document.getElementById("nms-chat");
   const question = document.getElementById("nms-question");
   const askButton = document.getElementById("nms-ask");
@@ -9,7 +9,7 @@
   const speak = document.getElementById("nms-speak");
   const status = document.getElementById("nms-chat-state");
   const reply = document.getElementById("nms-reply");
-  const recognition = window.ultronIO.recognition();
+  const recognition = window.jarvisIO.recognition();
   const readyLabel = recognition ? "Ready" : "Microphone unavailable. Type your question.";
   let phase = "ready";
   let topic = null;
@@ -26,7 +26,7 @@
     status.textContent = label;
     const listening = next === "listening";
     const busy = listening || next === "starting" || next === "thinking";
-    talk.textContent = listening ? "Stop listening" : "Talk to Ultron";
+    talk.textContent = listening ? "Stop listening" : "Talk to Jarvis";
     talk.setAttribute("aria-pressed", String(listening));
     talk.disabled = closed || next === "starting" || next === "thinking";
     question.readOnly = busy;
@@ -50,7 +50,7 @@
     showReply(text);
     setState("ready");
     if (!speak.checked || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-    const utterance = window.ultronIO.utterance(text);
+    const utterance = window.jarvisIO.utterance(text);
     currentSpeech = utterance;
     utterance.onstart = () => {
       if (currentSpeech !== utterance || closed) return;
@@ -87,7 +87,7 @@
     const intent = weather ? { mode: "weather", ...weather } : basic;
     previous = intent.mode;
     if (intent.mode === "open") {
-      document.getElementById("ultron-ball").click();
+      document.getElementById("jarvis-ball").click();
       return;
     }
     if (intent.reply) {
@@ -108,7 +108,7 @@
       const incident = intent.mode === "incident";
       const payload = incident ? { message, topic, engine: "openjarvis" }
         : { message, surface: "orb", localTime: new Date().toString() };
-      const result = await window.ultronIO.ask(incident ? "/api/assistant/chat" : "/api/assistant/local", payload,
+      const result = await window.jarvisIO.ask(incident ? "/api/assistant/chat" : "/api/assistant/local", payload,
         { signal: currentRequest.signal, timeout: 110000 });
       if (closed) return;
       topic = result.topic || null;

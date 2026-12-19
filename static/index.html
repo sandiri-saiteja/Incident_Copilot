@@ -21,7 +21,7 @@
   <script src="/assistant.js" defer></script>
 </head>
 <body>
-  <section id="ultron-intro" class="orb-opening" data-phase="idle" data-boot="loading" aria-label="NMS opening">
+  <section id="jarvis-intro" class="orb-opening" data-phase="idle" data-boot="loading" aria-label="NMS opening">
     <div class="nms-boot" id="nms-boot" role="status">
       <div class="nms-boot-display" aria-hidden="true">
         <span class="nms-boot-ring"></span>
@@ -31,15 +31,15 @@
       <div class="nms-boot-rail" aria-hidden="true"></div>
     </div>
     <div class="nms-arrival" id="nms-arrival" inert>
-      <button id="ultron-ball" class="ultron-orb" type="button" aria-label="Open the Ultron incident dashboard">
+      <button id="jarvis-ball" class="jarvis-orb" type="button" aria-label="Open the Jarvis incident dashboard">
         <canvas class="orb-field" aria-hidden="true"></canvas>
       </button>
       <h1 class="nms-welcome">Welcome to NMS</h1>
       <form id="nms-chat" class="nms-chat" aria-label="Talk to the NMS core">
-        <label class="visually-hidden" for="nms-question">Your question for Ultron</label>
+        <label class="visually-hidden" for="nms-question">Your question for Jarvis</label>
         <input id="nms-question" type="text" maxlength="500" placeholder="Ask about your day, the time or an incident…" autocomplete="off">
         <button id="nms-ask" type="submit">Ask</button>
-        <button id="nms-talk" type="button" aria-pressed="false" hidden>Talk to Ultron</button>
+        <button id="nms-talk" type="button" aria-pressed="false" hidden>Talk to Jarvis</button>
         <div class="nms-chat-meta">
           <p id="nms-chat-state" role="status">Ready</p>
           <label id="nms-speak-option" hidden><input id="nms-speak" type="checkbox" checked> Speak replies</label>
@@ -48,7 +48,7 @@
         <a id="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer" hidden>Weather by Open-Meteo</a>
       </form>
     </div>
-    <audio id="ultron-opening-voice" src="/ultron-opening.wav" preload="auto" hidden></audio>
+    <audio id="jarvis-opening-voice" src="/jarvis-opening.wav?v=2848735686" preload="auto" hidden></audio>
   </section>
 
   <div id="incident-dashboard" hidden inert>
@@ -61,20 +61,20 @@
   <main class="frame content">
     <section class="intro" aria-labelledby="page-title">
       <div>
-        <h1 id="page-title">Talk to Ultron</h1>
+        <h1 id="page-title">Talk to Jarvis</h1>
         <p>Ask about live errors, what caused them, or what to check next.</p>
       </div>
       <div class="provider" id="provider">Connecting to demo</div>
     </section>
 
-    <section class="assistant-console" aria-label="Ultron conversation" data-state="ready">
+    <section class="assistant-console" aria-label="Jarvis conversation" data-state="ready">
       <div class="assistant-stage">
         <div class="assistant-portrait">
           <div class="assistant-mask" aria-hidden="true">
             <span class="assistant-mask-eye left"></span><span class="assistant-mask-eye right"></span>
             <span class="assistant-mask-jaw"></span>
           </div>
-          <img id="ultron-portrait" src="/ultron-avatar.png" alt="Ultron, a graphite robot with illuminated eyes"
+          <img id="jarvis-portrait" src="/jarvis-avatar.png" alt="Jarvis, a graphite robot with illuminated eyes"
             width="1024" height="1024" decoding="async">
         </div>
         <div class="assistant-state" id="assistant-state" role="status">
@@ -99,9 +99,9 @@
           <button type="button" class="button secondary" id="assistant-reset">New chat</button>
           <p id="assistant-mode-status" role="status">Connecting to OpenJarvis...</p>
         </div>
-        <div id="assistant-log" class="assistant-log" role="log" aria-label="Messages with Ultron">
+        <div id="assistant-log" class="assistant-log" role="log" aria-label="Messages with Jarvis">
           <div class="assistant-message">
-            <span class="assistant-message-who">Ultron</span>
+            <span class="assistant-message-who">Jarvis</span>
             <p>Ask me what happened, where it started, or what you should check first.</p>
           </div>
         </div>
@@ -111,8 +111,8 @@
           <button class="button secondary" data-assistant-question="What should I check next?" type="button">What should I check?</button>
         </div>
         <form id="assistant-form" class="assistant-form">
-          <label for="assistant-question" class="visually-hidden">Your question for Ultron</label>
-          <input id="assistant-question" type="text" maxlength="500" placeholder="Ask Ultron something…" autocomplete="off" required>
+          <label for="assistant-question" class="visually-hidden">Your question for Jarvis</label>
+          <input id="assistant-question" type="text" maxlength="500" placeholder="Ask Jarvis something…" autocomplete="off" required>
           <button class="button secondary" id="assistant-mic" type="button" hidden aria-pressed="false">Talk</button>
           <button class="button primary" id="assistant-send" type="submit">Send</button>
         </form>
@@ -125,7 +125,7 @@
         <div class="live-title">
           <span class="live-beacon" aria-hidden="true"></span>
           <div>
-            <h2 id="live-heading">Ultron live monitor</h2>
+            <h2 id="live-heading">Jarvis live monitor</h2>
             <p id="live-status" role="status">Connecting to live monitor…</p>
           </div>
         </div>

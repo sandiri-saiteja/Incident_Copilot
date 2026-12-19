@@ -21,7 +21,7 @@ class GuardianDrillTests(unittest.TestCase):
         self.store = GuardianDrill()
         self.alerts = AlertFeed()
         self.enterContext(patch.dict("os.environ", {
-            "INCIDENT_DATA_DIR": directory, "ULTRON_INGEST_TOKEN": "guardian-drill-test",
+            "INCIDENT_DATA_DIR": directory, "JARVIS_INGEST_TOKEN": "guardian-drill-test",
         }))
         self.enterContext(patch("backend.live.guardian_drill", self.store))
         self.enterContext(patch("backend.live.alerts", self.alerts))
@@ -129,7 +129,7 @@ class GuardianDrillTests(unittest.TestCase):
             self.assertIn("read the saved value back", item["content"])
             self.assertIn("pattern:controlled-sync-recovery", item["tags"])
 
-    def test_ultron_recalls_the_guardian_lesson_from_agent_memory(self):
+    def test_jarvis_recalls_the_guardian_lesson_from_agent_memory(self):
         self.assertEqual(self.send(self.report).status_code, 202)
         recovered = {**self.report, "event": RECOVERED, "occurred_at": "2026-12-19T03:15:01Z"}
         self.assertEqual(self.send(recovered).status_code, 202)

@@ -1,6 +1,6 @@
 "use strict";
 
-window.ultronIO = {
+window.jarvisIO = {
   async ask(path, payload, { signal, timeout = 10000 } = {}) {
     const deadline = AbortSignal.timeout(timeout);
     const response = await fetch(path, {
@@ -11,7 +11,7 @@ window.ultronIO = {
     });
     const result = await response.json().catch(() => null);
     if (!response.ok || typeof result?.reply !== "string" || !result.reply.trim()) {
-      throw new Error(result?.error || "Ultron could not answer. Try again.");
+      throw new Error(result?.error || "Jarvis could not answer. Try again.");
     }
     return result;
   },

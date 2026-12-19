@@ -30,7 +30,7 @@ class ShieldWorkflowTests(unittest.TestCase):
         self.drill = GuardianDrill()
         self.enterContext(patch.dict("os.environ", {
             "INCIDENT_DATA_DIR": self.directory,
-            "ULTRON_INGEST_TOKEN": "valid-intake-token-123",
+            "JARVIS_INGEST_TOKEN": "valid-intake-token-123",
         }))
         self.memory = MemoryManager()
         self.enterContext(patch("backend.live.shield", self.shield))
@@ -66,7 +66,7 @@ class ShieldWorkflowTests(unittest.TestCase):
         secret_body = "super-secret-password-888"
 
         # Disabled intake (404) must not be counted as an attack.
-        with patch.dict("os.environ", {"ULTRON_INGEST_TOKEN": ""}):
+        with patch.dict("os.environ", {"JARVIS_INGEST_TOKEN": ""}):
             res = self.client.post("/api/live/guardian", json={"event": FAILED})
             self.assertEqual(res.status_code, 404)
         self.assertEqual(self.status()["total_blocked"], 0)
@@ -218,7 +218,7 @@ class ShieldWorkflowTests(unittest.TestCase):
         self.assertEqual(response.status_code, 401)
         self.assertIsNone(self.alerts.latest())
 
-    def test_ultron_recalls_shield_lessons_in_their_own_scope(self):
+    def test_jarvis_recalls_shield_lessons_in_their_own_scope(self):
         self.assertEqual(self.client.post("/api/live/report", json={}).status_code, 401)
         self.wait_for_memory("unauthorized", "local")
         with patch.object(self.memory, "recall", wraps=self.memory.recall) as recall:

@@ -1,20 +1,20 @@
-#ultron-intro.orb-opening {
+#jarvis-intro.orb-opening {
   --nms-chat-glow: 0;
   background:
     radial-gradient(ellipse at 50% 50%, #21100a 0%, #100c10 30%, #07090e 67%, #04060a 100%);
 }
 
-#ultron-intro[data-core-state="listening"] { --nms-chat-glow: .27; }
-#ultron-intro[data-core-state="thinking"] { --nms-chat-glow: .36; }
-#ultron-intro[data-core-state="speaking"] {
+#jarvis-intro[data-core-state="listening"] { --nms-chat-glow: .27; }
+#jarvis-intro[data-core-state="thinking"] { --nms-chat-glow: .36; }
+#jarvis-intro[data-core-state="speaking"] {
   --nms-chat-glow: calc(.21 + var(--nms-speech-pulse, 0) * .36);
 }
 
-#ultron-intro.orb-opening::before {
+#jarvis-intro.orb-opening::before {
   width: min(110vw, 110vh, 980px);
   background: radial-gradient(circle, #c35514 0%, #682d0d 31%, #281209 48%, transparent 68%);
-  opacity: calc(.27 + var(--ultron-voice) * .45 + var(--nms-chat-glow));
-  transform: scale(calc(.96 + var(--ultron-voice) * .09 + var(--nms-chat-glow) * .19));
+  opacity: calc(.27 + var(--jarvis-voice) * .45 + var(--nms-chat-glow));
+  transform: scale(calc(.96 + var(--jarvis-voice) * .09 + var(--nms-chat-glow) * .19));
   transition: opacity 180ms ease, transform 220ms ease;
 }
 
@@ -201,7 +201,7 @@
   100% { opacity: 1; transform: scale(1); }
 }
 
-#ultron-ball.ultron-orb {
+#jarvis-ball.jarvis-orb {
   position: relative;
   display: block;
   width: min(80vw, 56vh, 610px);
@@ -217,7 +217,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-#ultron-ball.ultron-orb:focus-visible {
+#jarvis-ball.jarvis-orb:focus-visible {
   outline: 2px solid #ffcb7e;
   outline-offset: 8px;
 }
@@ -231,15 +231,15 @@
   filter: drop-shadow(0 0 6px #ff7c2866);
 }
 
-#ultron-intro[data-phase="revealing"] #ultron-ball.ultron-orb {
+#jarvis-intro[data-phase="revealing"] #jarvis-ball.jarvis-orb {
   animation: nms-core-collapse 390ms cubic-bezier(.63,.06,.87,.28) both;
 }
 
-#ultron-intro[data-phase="revealing"] .nms-welcome {
+#jarvis-intro[data-phase="revealing"] .nms-welcome {
   animation: nms-welcome-exit 290ms ease-in both;
 }
 
-#ultron-intro[data-phase="revealing"] .nms-chat {
+#jarvis-intro[data-phase="revealing"] .nms-chat {
   animation: nms-welcome-exit 245ms ease-in both;
 }
 
@@ -255,10 +255,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ultron-intro.orb-opening::before { transform: none; transition: none; }
-  #ultron-intro[data-phase="revealing"] #ultron-ball.ultron-orb,
-  #ultron-intro[data-phase="revealing"] .nms-welcome,
-  #ultron-intro[data-phase="revealing"] .nms-chat { animation: none; }
+  #jarvis-intro.orb-opening::before { transform: none; transition: none; }
+  #jarvis-intro[data-phase="revealing"] #jarvis-ball.jarvis-orb,
+  #jarvis-intro[data-phase="revealing"] .nms-welcome,
+  #jarvis-intro[data-phase="revealing"] .nms-chat { animation: none; }
   .nms-boot { display: none; }
   [data-boot="loading"] .nms-arrival { animation: none; }
 }
@@ -271,9 +271,9 @@
 }
 
 @media (max-width: 540px) {
-  #ultron-intro.orb-opening::before { width: min(86vw, 110vh, 980px); }
+  #jarvis-intro.orb-opening::before { width: min(86vw, 110vh, 980px); }
 }
 
 @media (max-width: 540px), (max-height: 550px) {
-  #ultron-intro[data-phase="idle"].orb-opening { overflow-y: auto; }
+  #jarvis-intro[data-phase="idle"].orb-opening { overflow-y: auto; }
 }

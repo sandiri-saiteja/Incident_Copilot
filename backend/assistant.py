@@ -1,4 +1,4 @@
-"""Read-only Ultron conversation endpoint for Incident Copilot."""
+"""Read-only Jarvis conversation endpoint for Incident Copilot."""
 
 import re
 from typing import Optional
@@ -156,7 +156,7 @@ def format_incident_reply(incident: Incident, topic: str) -> str:
 
 @assistant_bp.post("/api/assistant/chat")
 def chat():
-    """Read-only Ultron conversation endpoint."""
+    """Read-only Jarvis conversation endpoint."""
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         raise BadRequest("Provide a JSON object with message, incident_id, and topic fields.")

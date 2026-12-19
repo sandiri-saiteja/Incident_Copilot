@@ -4,8 +4,8 @@
   initial-value: 0%;
 }
 
-#ultron-intro {
-  --ultron-voice: 0;
+#jarvis-intro {
+  --jarvis-voice: 0;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -17,15 +17,15 @@
   background: radial-gradient(ellipse at 50% 43%, #0c1e23 0%, #080e14 44%, #04070b 78%);
 }
 
-#ultron-intro[hidden] {
+#jarvis-intro[hidden] {
   display: none;
 }
 
-html:has(#ultron-intro[data-phase="revealing"]:not([hidden])) {
+html:has(#jarvis-intro[data-phase="revealing"]:not([hidden])) {
   overflow: hidden;
 }
 
-#ultron-intro::before {
+#jarvis-intro::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -33,18 +33,18 @@ html:has(#ultron-intro[data-phase="revealing"]:not([hidden])) {
   aspect-ratio: 1;
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 45%, #a6fffa 6%, #35d8cd 24%, #01636b 46%, transparent 68%);
-  opacity: calc(.28 + var(--ultron-voice) * .66);
-  transform: scale(calc(.89 + var(--ultron-voice) * .17));
+  opacity: calc(.28 + var(--jarvis-voice) * .66);
+  transform: scale(calc(.89 + var(--jarvis-voice) * .17));
 }
 
-#ultron-intro[data-phase="revealing"] {
+#jarvis-intro[data-phase="revealing"] {
   pointer-events: none;
   mask-image: radial-gradient(circle farthest-corner at var(--nms-entry-point, 50% 50%),
     transparent var(--nms-aperture), #000 calc(var(--nms-aperture) + .75%));
-  animation: ultron-overlay-reveal 980ms cubic-bezier(.18,.68,.25,1) both;
+  animation: jarvis-overlay-reveal 980ms cubic-bezier(.18,.68,.25,1) both;
 }
 
-#ultron-intro[data-phase="revealing"]::after {
+#jarvis-intro[data-phase="revealing"]::after {
   content: "";
   position: absolute;
   z-index: 3;
@@ -57,10 +57,10 @@ html:has(#ultron-intro[data-phase="revealing"]:not([hidden])) {
 }
 
 #incident-dashboard:not([hidden])[inert] {
-  animation: ultron-console-enter 980ms ease-out both;
+  animation: jarvis-console-enter 980ms ease-out both;
 }
 
-@keyframes ultron-overlay-reveal {
+@keyframes jarvis-overlay-reveal {
   0% { --nms-aperture: -1%; opacity: 1; }
   20% { --nms-aperture: -1%; opacity: 1; }
   48% { --nms-aperture: 38%; opacity: 1; }
@@ -75,14 +75,14 @@ html:has(#ultron-intro[data-phase="revealing"]:not([hidden])) {
   100% { opacity: 0; }
 }
 
-@keyframes ultron-console-enter {
+@keyframes jarvis-console-enter {
   0%, 20% { opacity: .65; }
   100% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ultron-intro::before { transform: none; }
-  #ultron-intro[data-phase="revealing"] { animation: none; mask-image: none; }
-  #ultron-intro[data-phase="revealing"]::after { display: none; }
+  #jarvis-intro::before { transform: none; }
+  #jarvis-intro[data-phase="revealing"] { animation: none; mask-image: none; }
+  #jarvis-intro[data-phase="revealing"]::after { display: none; }
   #incident-dashboard:not([hidden])[inert] { animation: none; }
 }

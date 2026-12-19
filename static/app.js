@@ -342,7 +342,7 @@ function submitCommand(text) {
 }
 
 function configureVoice() {
-  microphone = window.ultronIO.recognition();
+  microphone = window.jarvisIO.recognition();
   if (!microphone) return;
   microphone.onstart = () => {
     recording = true;

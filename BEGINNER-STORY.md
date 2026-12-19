@@ -34,7 +34,7 @@ When that person tells the helper what worked, the helper saves it in a notebook
 
 [Open the practice shop on your computer](http://127.0.0.1:8081).
 
-Start with **Ultron live monitor**. Click **Enable voice alerts**, then **Trigger checkout error**. The helper says what went wrong, what time it happened, and where to look. You can read the same message on the screen.
+Start with **Jarvis live monitor**. Click **Enable voice alerts**, then **Trigger checkout error**. The helper says what went wrong, what time it happened, and where to look. You can read the same message on the screen.
 
 1. Choose **Confirmed checkout session compromise** and click **Run replay**. Look at **Incident timeline**, the list of what happened. You’ll see the part where the helper stops the pass.
 2. Click **Restore configuration**. That puts the practice shop’s bill machine back the way it was. Click **Confirm outcome** to write down what worked.

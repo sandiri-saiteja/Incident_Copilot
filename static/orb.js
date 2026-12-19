@@ -2,7 +2,7 @@
 
 (() => {
   const opening = document.querySelector(".orb-opening");
-  const control = opening?.querySelector(".ultron-orb");
+  const control = opening?.querySelector(".jarvis-orb");
   const canvas = control?.querySelector("canvas");
   const pen = canvas?.getContext("2d");
   if (!pen) return;
@@ -177,7 +177,7 @@
       last = now;
       tiltX += (targetX - tiltX) * .14;
       tiltY += (targetY - tiltY) * .14;
-      const voice = Number(opening.style.getPropertyValue("--ultron-voice")) || 0;
+      const voice = Number(opening.style.getPropertyValue("--jarvis-voice")) || 0;
       const activity = conversationLight[opening.dataset.coreState] || 0;
       const pulse = speechPulse(now);
       draw(Math.max(voice, pulse, activity * (.82 + .18 * Math.sin(now / 96))), pulse, now);

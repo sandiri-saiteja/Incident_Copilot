@@ -15,7 +15,7 @@ EVENT = dict(event="incident_sync_failed", operation="create_incident",
 @pytest.fixture
 def store(tmp_path, monkeypatch):
     monkeypatch.setenv("INCIDENT_DATA_DIR", str(tmp_path))
-    monkeypatch.setenv("ULTRON_INGEST_TOKEN", "test-guardian")
+    monkeypatch.setenv("JARVIS_INGEST_TOKEN", "test-guardian")
     monkeypatch.setattr("backend.live.alerts", AlertFeed())
     errors = GuardianErrors(MemoryManager())
     monkeypatch.setitem(app.extensions, "guardian_errors", errors)

@@ -1,10 +1,10 @@
 "use strict";
 
 (() => {
-  const intro = document.getElementById("ultron-intro");
-  const ball = document.getElementById("ultron-ball");
+  const intro = document.getElementById("jarvis-intro");
+  const ball = document.getElementById("jarvis-ball");
   const dashboard = document.getElementById("incident-dashboard");
-  const voice = document.getElementById("ultron-opening-voice");
+  const voice = document.getElementById("jarvis-opening-voice");
   const boot = document.getElementById("nms-boot");
   const arrival = document.getElementById("nms-arrival");
   if (!intro || !ball || !dashboard || !boot || !arrival) return;
@@ -43,7 +43,7 @@
         energy += centered * centered;
       }
       const level = Math.min(1, Math.sqrt(energy / samples.length) * 4);
-      intro.style.setProperty("--ultron-voice", level.toFixed(3));
+      intro.style.setProperty("--jarvis-voice", level.toFixed(3));
     }
     frame = requestAnimationFrame(sampleVoice);
   }
@@ -51,7 +51,7 @@
   function stopSampling() {
     cancelAnimationFrame(frame);
     frame = 0;
-    intro.style.setProperty("--ultron-voice", "0");
+    intro.style.setProperty("--jarvis-voice", "0");
   }
 
   function closeAnalyser() {
@@ -104,7 +104,7 @@
     }
 
     function onAnimationEnd(event) {
-      if (event.target === intro && event.animationName === "ultron-overlay-reveal") finishReveal();
+      if (event.target === intro && event.animationName === "jarvis-overlay-reveal") finishReveal();
     }
 
     const fallback = setTimeout(finishReveal, 1200);

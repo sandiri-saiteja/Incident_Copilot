@@ -15,9 +15,9 @@ from backend.guardian_errors import diagnostic
 from backend.guardian_drill import HEARTBEAT, parse_guardian_signal
 
 
-PACKAGE = "com.example.guardian.ultronlab"
+PACKAGE = "com.example.guardian.jarvislab"
 SYNC_PACKAGE = "com.example.guardian.nmssync"
-PREFIX = "GUARDIAN_ULTRON "
+PREFIX = "GUARDIAN_JARVIS "
 def guardian_event(line, source="lab"):
     if not line.startswith(PREFIX):
         return None
@@ -66,7 +66,7 @@ def run(args):
     package = SYNC_PACKAGE if sync else PACKAGE
     name = "Guardian Sync Diagnostics" if sync else "Guardian Security Check"
     settings = dotenv_values(getattr(args, "env_file", None) or Path(__file__).with_name(".env"))
-    token = (os.environ.get("ULTRON_INGEST_TOKEN", settings.get("ULTRON_INGEST_TOKEN")) or "").strip()
+    token = (os.environ.get("JARVIS_INGEST_TOKEN", settings.get("JARVIS_INGEST_TOKEN")) or "").strip()
     if not token:
         raise RuntimeError("Set the intake token in the laptop's Incident Copilot .env file.")
 
@@ -104,15 +104,15 @@ def run(args):
                 try:
                     result = session.post(f"{base_url}/{target}", json=event, timeout=3, allow_redirects=False)
                 except requests.RequestException:
-                    print("Cannot reach Ultron on this laptop. Check the monitor and retry the check.", file=sys.stderr)
+                    print("Cannot reach Jarvis on this laptop. Check the monitor and retry the check.", file=sys.stderr)
                     continue
                 if result.status_code != 202:
-                    print(f"Ultron returned HTTP {result.status_code}. Check the local intake settings.", file=sys.stderr)
+                    print(f"Jarvis returned HTTP {result.status_code}. Check the local intake settings.", file=sys.stderr)
                     continue
                 if signal and signal["event"] == HEARTBEAT:
                     continue
                 delivered = "incident sync diagnostic" if sync else "access denial"
-                print(f"Guardian {delivered} delivered to Ultron.", flush=True)
+                print(f"Guardian {delivered} delivered to Jarvis.", flush=True)
                 if args.once:
                     return
             raise RuntimeError("The Android log stream closed. Reconnect the device and run the bridge again.")
@@ -124,7 +124,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", help="ADB serial for a specific device or emulator. Defaults to the USB phone.")
-    parser.add_argument("--port", type=int, default=8081, help="Ultron's local port.")
+    parser.add_argument("--port", type=int, default=8081, help="Jarvis's local port.")
     parser.add_argument("--source", choices=("lab", "sync"), default="lab", help="Guardian Android debug build to watch.")
     parser.add_argument("--env-file", type=Path, help="Use the portal's local .env for the intake token.")
     parser.add_argument("--once", action="store_true", help="Exit after one event is delivered.")

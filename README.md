@@ -74,7 +74,7 @@ Keep credentials in the local `.env` file or backend environment variables. Rest
 | `OPENJARVIS_PRIVATE_PORT` | Private OpenJarvis port, default 8011. |
 | `OPENJARVIS_PORT`, `OPENJARVIS_API_KEY` | Port and backend bearer key for external mode. |
 | `HINDSIGHT_API_KEY`, `HINDSIGHT_BANK_ID`, `HINDSIGHT_BASE_URL` | Optional cloud memory credentials, bank and API endpoint. |
-| `ULTRON_INGEST_TOKEN` | Shared bearer token for authenticated application reports and the Guardian bridge. Intake stays disabled until configured. |
+| `JARVIS_INGEST_TOKEN` | Shared bearer token for authenticated application reports and the Guardian bridge. Intake stays disabled until configured. |
 | `NOTES_RECOVERY`, `NOTES_PORT` | Enable the supervised Notes service and choose its port. Recovery is off by default. |
 | `INCIDENT_DATA_DIR` | Directory for local records, diagnostic queues and recovery checkpoints. Defaults to `data/`. |
 
@@ -85,7 +85,7 @@ For local AI, start Ollama with the selected model installed. Private mode start
 A trusted backend can send a JSON report to `POST /api/live/report`. Set the same intake token on the server and sender. This PowerShell example assumes the sender has the token in its process environment.
 
 ```powershell
-$headers = @{ Authorization = "Bearer $env:ULTRON_INGEST_TOKEN" }
+$headers = @{ Authorization = "Bearer $env:JARVIS_INGEST_TOKEN" }
 $report = @{
     kind = "error"
     service = "Orders"

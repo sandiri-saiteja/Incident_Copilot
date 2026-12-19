@@ -145,7 +145,7 @@ def _record_block(reason, endpoint, status):
 
 
 def intake_error(endpoint):
-    token = os.environ.get("ULTRON_INGEST_TOKEN", "").strip()
+    token = os.environ.get("JARVIS_INGEST_TOKEN", "").strip()
     if not token:
         return {"error": "Event intake is disabled."}, 404
     authorization = request.headers.get("Authorization", "")

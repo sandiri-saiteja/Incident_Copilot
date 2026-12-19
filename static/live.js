@@ -228,7 +228,7 @@
     setNotice("");
     document.dispatchEvent(new CustomEvent("incidentcopilot:fault"));
     if (armed) {
-      speak(`Ultron alert. ${alert.originInfo.label}. ${alert.title}. ${alert.detail}, at ${clock.format(alert.occurred)}. Source, ${alert.service}, ${alert.location}. ${alert.cause}`);
+      speak(`Jarvis alert. ${alert.originInfo.label}. ${alert.title}. ${alert.detail}, at ${clock.format(alert.occurred)}. Source, ${alert.service}, ${alert.location}. ${alert.cause}`);
     }
   }
 
@@ -261,7 +261,7 @@
       audio.setAttribute("aria-pressed", String(armed));
       audio.textContent = armed ? "Mute voice alerts" : "Enable voice alerts";
       voiceStatus.textContent = armed ? "Voice alerts are on." : "Voice alerts are muted.";
-      if (armed) speak("Ultron monitoring is online.");
+      if (armed) speak("Jarvis monitoring is online.");
       else speech.cancel();
     });
   }

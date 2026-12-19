@@ -60,7 +60,7 @@ class LiveAlertTests(unittest.TestCase):
 
     def test_connected_app_security_event_reaches_monitor(self):
         client = app.test_client()
-        with patch("backend.live.alerts", AlertFeed()), patch.dict(os.environ, {"ULTRON_INGEST_TOKEN": "test-token"}):
+        with patch("backend.live.alerts", AlertFeed()), patch.dict(os.environ, {"JARVIS_INGEST_TOKEN": "test-token"}):
             with client.get("/api/live/events", buffered=False) as stream:
                 events = iter(stream.response)
                 next(events)
@@ -93,9 +93,9 @@ class LiveAlertTests(unittest.TestCase):
         with TemporaryDirectory() as directory, patch.dict(os.environ, {"INCIDENT_DATA_DIR": directory}), \
                 patch("backend.live.alerts", feed), patch("backend.live.shield", shield_store), \
                 patch.dict(app.extensions, nms_memory=None):
-            with patch.dict(os.environ, {"ULTRON_INGEST_TOKEN": ""}):
+            with patch.dict(os.environ, {"JARVIS_INGEST_TOKEN": ""}):
                 self.assertEqual(client.post(path, json=payload, headers=headers).status_code, 404)
-            with patch.dict(os.environ, {"ULTRON_INGEST_TOKEN": "test-token"}):
+            with patch.dict(os.environ, {"JARVIS_INGEST_TOKEN": "test-token"}):
                 self.assertEqual(client.post(path, json=payload).status_code, 401)
                 self.assertEqual(client.post(path, json=payload, headers={"Authorization": "Bearer other"}).status_code, 401)
                 self.assertEqual(client.post(path, data="plain", headers=headers).status_code, 415)

@@ -10,7 +10,7 @@
   const speakReplies = byId("assistant-speak");
   const mode = byId("assistant-mode");
   const modeStatus = byId("assistant-mode-status");
-  const portrait = byId("ultron-portrait");
+  const portrait = byId("jarvis-portrait");
   const suggestions = [...document.querySelectorAll("[data-assistant-question]")];
   const labels = {
     ready: "Ready", listening: "Listening", thinking: "Checking evidence",
@@ -60,7 +60,7 @@
     if (!speakReplies.checked || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     const run = ++speechRun;
     const systemVoice = window.speechSynthesis;
-    const utterance = window.ultronIO.utterance(text);
+    const utterance = window.jarvisIO.utterance(text);
     utterance.onstart = () => {
       if (run === speechRun && !pending && !listening) state("speaking");
     };
@@ -97,11 +97,11 @@
       const payload = local ? { message: question }
         : { message: question, incident_id: incidentId, topic,
             engine: mode.value === "jarvis" ? "openjarvis" : "rules" };
-      const result = await window.ultronIO.ask(local ? "/api/assistant/local" : "/api/assistant/chat",
+      const result = await window.jarvisIO.ask(local ? "/api/assistant/local" : "/api/assistant/chat",
         payload, { timeout: mode.value === "incident" ? 15000 : 110000 });
       reply = result.reply;
       if (!local) topic = result.topic || null;
-      message(result.source === "openjarvis" ? "OpenJarvis" : "Ultron / Evidence", reply);
+      message(result.source === "openjarvis" ? "OpenJarvis" : "Jarvis / Evidence", reply);
       if (result.notice) note(result.notice + " Showing incident evidence.");
     } catch (error) {
       note(error.name === "TimeoutError" ? "The reply took too long. Try again." : error.message);
@@ -114,7 +114,7 @@
   }
 
   function configureMicrophone() {
-    const recognition = window.ultronIO.recognition();
+    const recognition = window.jarvisIO.recognition();
     if (!recognition) {
       note("Microphone input is unavailable in this browser. Type your question.");
       return;
@@ -214,7 +214,7 @@
     const local = mode.value === "local";
     modeStatus.hidden = mode.value === "incident";
     document.querySelector(".assistant-suggestions").hidden = local;
-    input.placeholder = local ? "Ask without incident context..." : "Ask Ultron something...";
+    input.placeholder = local ? "Ask without incident context..." : "Ask Jarvis something...";
     note("");
   });
   suggestions.forEach((button) => button.addEventListener("click", () => ask(button.dataset.assistantQuestion)));
