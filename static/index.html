@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101419">
+  <title>Incident Copilot</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/assistant.css">
+  <link rel="stylesheet" href="/intro.css">
+  <link rel="stylesheet" href="/orb.css">
+  <link rel="stylesheet" href="/live-history.css">
+  <script src="/intro.js" defer></script>
+  <script src="/orb.js" defer></script>
+  <script src="/assistant-io.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/live.js" defer></script>
+  <script src="/orb-intent.js" defer></script>
+  <script src="/orb-weather.js" defer></script>
+  <script src="/welcome-chat.js" defer></script>
+  <script src="/assistant.js" defer></script>
+</head>
+<body>
+  <section id="ultron-intro" class="orb-opening" data-phase="idle" data-boot="loading" aria-label="NMS opening">
+    <div class="nms-boot" id="nms-boot" role="status">
+      <div class="nms-boot-display" aria-hidden="true">
+        <span class="nms-boot-ring"></span>
+        <span class="nms-boot-axis"></span>
+      </div>
+      <p>Initializing NMS</p>
+      <div class="nms-boot-rail" aria-hidden="true"></div>
+    </div>
+    <div class="nms-arrival" id="nms-arrival" inert>
+      <button id="ultron-ball" class="ultron-orb" type="button" aria-label="Open the Ultron incident dashboard">
+        <canvas class="orb-field" aria-hidden="true"></canvas>
+      </button>
+      <h1 class="nms-welcome">Welcome to NMS</h1>
+      <form id="nms-chat" class="nms-chat" aria-label="Talk to the NMS core">
+        <label class="visually-hidden" for="nms-question">Your question for Ultron</label>
+        <input id="nms-question" type="text" maxlength="500" placeholder="Ask about your day, the time or an incident…" autocomplete="off">
+        <button id="nms-ask" type="submit">Ask</button>
+        <button id="nms-talk" type="button" aria-pressed="false" hidden>Talk to Ultron</button>
+        <div class="nms-chat-meta">
+          <p id="nms-chat-state" role="status">Ready</p>
+          <label id="nms-speak-option" hidden><input id="nms-speak" type="checkbox" checked> Speak replies</label>
+        </div>
+        <p id="nms-reply" class="nms-reply" role="status" hidden></p>
+        <a id="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer" hidden>Weather by Open-Meteo</a>
+      </form>
+    </div>
+    <audio id="ultron-opening-voice" src="/ultron-opening.wav" preload="auto" hidden></audio>
+  </section>
+
+  <div id="incident-dashboard" hidden inert>
+  <header class="masthead">
+    <div class="frame masthead-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Incident Copilot</div>
+      <span class="mode"><span aria-hidden="true"></span>Incident console</span>
+    </div>
+  </header>
+  <main class="frame content">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Talk to Ultron</h1>
+        <p>Ask about live errors, what caused them, or what to check next.</p>
+      </div>
+      <div class="provider" id="provider">Connecting to demo</div>
+    </section>
+
+    <section class="assistant-console" aria-label="Ultron conversation" data-state="ready">
+      <div class="assistant-stage">
+        <div class="assistant-portrait">
+          <div class="assistant-mask" aria-hidden="true">
+            <span class="assistant-mask-eye left"></span><span class="assistant-mask-eye right"></span>
+            <span class="assistant-mask-jaw"></span>
+          </div>
+          <img id="ultron-portrait" src="/ultron-avatar.png" alt="Ultron, a graphite robot with illuminated eyes"
+            width="1024" height="1024" decoding="async">
+        </div>
+        <div class="assistant-state" id="assistant-state" role="status">
+          <span class="assistant-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="assistant-state-label">Ready</span>
+        </div>
+      </div>
+      <div class="assistant-dialogue">
+        <div class="assistant-dialogue-header">
+          <h2>Conversation</h2>
+          <label class="assistant-voice-toggle" for="assistant-speak">
+            <input id="assistant-speak" type="checkbox" checked> Speak replies
+          </label>
+        </div>
+        <div class="assistant-mode">
+          <label for="assistant-mode">Conversation mode</label>
+          <select id="assistant-mode" aria-describedby="assistant-mode-status">
+            <option value="jarvis">OpenJarvis with evidence</option>
+            <option value="incident">Incident evidence</option>
+            <option value="local">Local OpenJarvis</option>
+          </select>
+          <button type="button" class="button secondary" id="assistant-reset">New chat</button>
+          <p id="assistant-mode-status" role="status">Connecting to OpenJarvis...</p>
+        </div>
+        <div id="assistant-log" class="assistant-log" role="log" aria-label="Messages with Ultron">
+          <div class="assistant-message">
+            <span class="assistant-message-who">Ultron</span>
+            <p>Ask me what happened, where it started, or what you should check first.</p>
+          </div>
+        </div>
+        <div class="assistant-suggestions" aria-label="Suggested questions">
+          <button class="button secondary" data-assistant-question="What happened?" type="button">What happened?</button>
+          <button class="button secondary" data-assistant-question="Where did it happen?" type="button">Where did it happen?</button>
+          <button class="button secondary" data-assistant-question="What should I check next?" type="button">What should I check?</button>
+        </div>
+        <form id="assistant-form" class="assistant-form">
+          <label for="assistant-question" class="visually-hidden">Your question for Ultron</label>
+          <input id="assistant-question" type="text" maxlength="500" placeholder="Ask Ultron something…" autocomplete="off" required>
+          <button class="button secondary" id="assistant-mic" type="button" hidden aria-pressed="false">Talk</button>
+          <button class="button primary" id="assistant-send" type="submit">Send</button>
+        </form>
+        <p id="assistant-notice" class="assistant-notice" role="status"></p>
+      </div>
+    </section>
+
+    <section class="live-console" aria-labelledby="live-heading">
+      <div class="live-header">
+        <div class="live-title">
+          <span class="live-beacon" aria-hidden="true"></span>
+          <div>
+            <h2 id="live-heading">Ultron live monitor</h2>
+            <p id="live-status" role="status">Connecting to live monitor…</p>
+          </div>
+        </div>
+        <div class="live-actions">
+          <button class="button secondary" id="live-audio" type="button" aria-pressed="false">Enable voice alerts</button>
+          <button class="button secondary" id="live-copy" type="button" disabled>Copy latest alert</button>
+          <button class="button primary" id="live-test" type="button" disabled>Trigger checkout error</button>
+        </div>
+      </div>
+      <p id="live-voice-status" class="live-message" role="status">Enable voice to hear new alerts automatically.</p>
+      <p id="live-notice" class="live-message" role="status" hidden></p>
+      <div id="live-latest" class="live-latest" aria-live="polite" aria-atomic="true">
+        <div class="live-event">
+          <div class="live-badges">
+            <span id="live-origin" class="live-origin" hidden></span>
+            <span id="live-code" class="live-code" hidden></span>
+          </div>
+          <h3 id="live-error">Waiting for an error</h3>
+        </div>
+        <dl class="live-details">
+          <div><dt>Time</dt><dd><time id="live-time">—</time></dd></div>
+          <div><dt>Source</dt><dd id="live-source">—</dd></div>
+          <div><dt>How it happened</dt><dd id="live-cause">—</dd></div>
+          <div><dt>Evidence</dt><dd id="live-evidence">—</dd></div>
+        </dl>
+      </div>
+      <section id="notes-recovery" class="guardian-status" hidden aria-label="Notes recovery">
+        <div class="guardian-status-head">
+          <div class="guardian-status-title">
+            <h3>Notes recovery</h3>
+            <span id="notes-phase" class="guardian-pill" role="status"></span>
+          </div>
+          <p id="notes-source" class="guardian-meta"></p>
+        </div>
+        <p id="notes-detail" class="guardian-note"></p>
+      </section>
+      <section id="guardian-status-panel" class="guardian-status" data-guardian-state="loading" aria-label="Guardian live status and latest recovery drill">
+        <div class="guardian-status-head">
+          <div class="guardian-status-title">
+            <span class="guardian-dot" aria-hidden="true"></span>
+            <h3>Guardian app</h3>
+            <span id="guardian-state" class="guardian-pill" role="status">Checking…</span>
+          </div>
+          <p id="guardian-meta" class="guardian-meta">Last seen: — · Checked: —</p>
+        </div>
+        <p id="guardian-poll-note" class="guardian-note" role="status" hidden></p>
+        <p id="guardian-error-memory" class="guardian-note" hidden></p>
+        <div id="guardian-report" class="guardian-report" data-report-state="empty">
+          <div class="guardian-report-head">
+            <span class="guardian-report-label">Latest recovery drill</span>
+            <span id="guardian-report-badge" class="guardian-report-badge" hidden></span>
+            <span id="guardian-report-id" class="guardian-report-id" hidden></span>
+          </div>
+          <p id="guardian-report-empty" class="guardian-report-empty">No saved drill report yet.</p>
+          <dl id="guardian-report-details" class="guardian-report-details" hidden>
+            <div><dt>Occurred</dt><dd><time id="guardian-report-occurred">—</time></dd></div>
+            <div><dt>Recovered</dt><dd><time id="guardian-report-recovered">—</time></dd></div>
+            <div><dt>Reason</dt><dd id="guardian-report-reason">—</dd></div>
+            <div><dt>Fix</dt><dd id="guardian-report-fix">—</dd></div>
+            <div><dt>Agent memory</dt><dd id="guardian-report-memory">—</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="shield-status-panel" class="guardian-status shield-status" data-shield-state="loading" aria-label="Shield blocked-request status and memory">
+        <div class="guardian-status-head">
+          <div class="guardian-status-title">
+            <span class="shield-dot" aria-hidden="true"></span>
+            <h3>Shield · Blocked requests</h3>
+            <span id="shield-state" class="guardian-pill" role="status">Checking…</span>
+          </div>
+          <p id="shield-meta" class="guardian-meta">Total blocked: 0 · Checked: —</p>
+        </div>
+        <p id="shield-poll-note" class="guardian-note" role="status" hidden></p>
+        <div id="shield-counts" class="shield-counts" aria-label="Blocked request counts by reason">
+          <span class="shield-chip" data-shield-reason="unauthorized">401 Unauthorized: <strong id="shield-count-unauthorized">0</strong></span>
+          <span class="shield-chip" data-shield-reason="malformed_payload">Malformed: <strong id="shield-count-malformed_payload">0</strong></span>
+          <span class="shield-chip" data-shield-reason="out_of_order_recovery">409 Out-of-order: <strong id="shield-count-out_of_order_recovery">0</strong></span>
+        </div>
+        <div id="shield-latest" class="guardian-report" data-report-state="empty">
+          <div class="guardian-report-head">
+            <span class="guardian-report-label">Latest blocked request</span>
+            <span id="shield-latest-badge" class="guardian-report-badge shield-badge" hidden></span>
+            <span id="shield-latest-suppressed" class="guardian-report-id" hidden></span>
+          </div>
+          <p id="shield-latest-empty" class="guardian-report-empty">No blocked intake requests recorded yet. Raw bodies and credentials are discarded before logging or memory.</p>
+          <dl id="shield-latest-details" class="guardian-report-details" hidden>
+            <div><dt>Occurred</dt><dd><time id="shield-latest-occurred">—</time></dd></div>
+            <div><dt>Route</dt><dd id="shield-latest-endpoint">—</dd></div>
+            <div><dt>Reason</dt><dd id="shield-latest-reason">—</dd></div>
+            <div><dt>Agent memory</dt><dd id="shield-latest-memory">—</dd></div>
+          </dl>
+        </div>
+      </section>
+      <details id="live-history" class="live-history" hidden>
+        <summary>Recent alerts <span id="live-history-count" class="counter"></span></summary>
+        <ol id="live-history-list" class="live-history-list" aria-label="Recent alerts, newest received first"></ol>
+      </details>
+    </section>
+
+    <section class="surface replay" aria-label="Replay controls">
+      <div class="scenario-field">
+        <label for="scenarios">Scenario</label>
+        <select id="scenarios" disabled><option>Loading scenarios…</option></select>
+      </div>
+      <label class="memory-toggle" for="use-memory">
+        <input id="use-memory" type="checkbox" checked>
+        <span>Use memory</span>
+      </label>
+      <button class="button primary" id="replay" type="button" disabled>Run replay <span aria-hidden="true">→</span></button>
+      <p class="scenario-summary" id="scenario-summary"></p>
+    </section>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+    <section class="metrics" aria-label="Incident state">
+      <div class="surface metric">
+        <span>Risk</span><strong id="risk">—</strong>
+      </div>
+      <div class="surface metric">
+        <span>Session</span><strong id="session">—</strong>
+      </div>
+      <div class="surface metric">
+        <span>Configuration</span><strong id="config">—</strong>
+      </div>
+    </section>
+
+    <div class="dashboard">
+      <div class="stack">
+        <section class="surface panel timeline-panel" aria-labelledby="timeline-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="timeline-heading">Incident timeline</h2>
+              <p id="incident-title">Choose a scenario to start a replay.</p>
+            </div>
+            <span id="timeline-count" class="counter">0 events</span>
+          </div>
+          <ol class="timeline" id="timeline" aria-label="Incident events"></ol>
+        </section>
+        <section class="surface panel" aria-labelledby="recovery-heading">
+          <h2 id="recovery-heading">Recovery</h2>
+          <p id="recovery-context">Recovery is available when an incident changes the demo configuration.</p>
+          <div class="actions">
+            <button class="button secondary" id="restore" type="button" disabled>Restore configuration</button>
+            <button class="button secondary" id="confirm" type="button" disabled>Confirm outcome</button>
+          </div>
+        </section>
+      </div>
+      <aside class="stack" aria-label="Copilot and memory">
+        <section class="surface panel" aria-labelledby="copilot-heading">
+          <div class="panel-header">
+            <h2 id="copilot-heading">Copilot brief</h2>
+            <button class="button secondary listen" id="listen" type="button" disabled>Read aloud</button>
+          </div>
+          <div class="brief" aria-live="polite">
+            <span id="brief-label" class="brief-label">Next check</span>
+            <p id="brief-text">Run a replay to see the recommended check.</p>
+            <span id="brief-source" class="brief-source"></span>
+          </div>
+          <div class="actions brief-actions">
+            <button class="button secondary" type="button" data-brief="next_check" disabled>Next check</button>
+            <button class="button secondary" type="button" data-brief="challenge" disabled>Challenge</button>
+            <button class="button secondary" type="button" data-brief="handoff" disabled>Handoff</button>
+          </div>
+          <form class="prompt" id="prompt">
+            <label for="question" class="visually-hidden">Brief command</label>
+            <input id="question" placeholder="Ask for a check, challenge, or handoff" maxlength="160" disabled>
+            <button class="button icon-button" id="voice" type="button" aria-label="Use microphone" title="Use microphone" hidden disabled>Mic</button>
+            <button class="button icon-button" id="ask" type="submit" aria-label="Send brief command" title="Send brief command" disabled>→</button>
+          </form>
+        </section>
+        <section class="surface panel" aria-labelledby="memory-heading">
+          <div class="panel-header">
+            <h2 id="memory-heading">Incident memory</h2>
+            <span id="memory-status" class="counter">Ready</span>
+          </div>
+          <p id="memory-message">Compare the same replay with memory enabled and disabled.</p>
+          <ul class="memories" id="memories"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <template id="timeline-event">
+    <li class="event">
+      <div class="event-time"><time></time></div>
+      <div class="event-body">
+        <span class="event-category"></span>
+        <h3></h3>
+        <p></p>
+        <small class="event-source"></small>
+      </div>
+    </li>
+  </template>
+  </div>
+</body>
+</html>

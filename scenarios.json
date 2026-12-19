@@ -1,0 +1,188 @@
+{
+  "scenarios": [
+    {
+      "id": "checkout-confirmed",
+      "title": "Confirmed checkout session compromise",
+      "summary": "Checkout errors rise after a deployment. The exercise controller confirms one synthetic session is compromised.",
+      "service": "checkout",
+      "environment": "demo",
+      "pattern": "checkout-session-compromise",
+      "risk": "required",
+      "events": [
+        {
+          "time": "2026-12-18T09:00:00Z",
+          "title": "Checkout configuration updated",
+          "detail": "The checkout fixture moved from configuration v41 to v42.",
+          "kind": "signal",
+          "source": "Synthetic deploy record DEP-104"
+        },
+        {
+          "time": "2026-12-18T09:03:00Z",
+          "title": "Checkout errors rise",
+          "detail": "The new version serves most of the failed requests. Compare the versions independently of the access alert.",
+          "kind": "signal",
+          "source": "Synthetic service metric MET-104"
+        },
+        {
+          "time": "2026-12-18T09:04:00Z",
+          "title": "Compromised session confirmed",
+          "detail": "The exercise controller marked one demo checkout session compromised. The referenced access approval had expired.",
+          "kind": "security",
+          "source": "Synthetic identity evidence IAM-104"
+        }
+      ],
+      "signals": {
+        "confirmed_compromise": true,
+        "approval_status": "expired",
+        "config_changed": true
+      },
+      "active_config": "checkout-v42",
+      "known_good_config": "checkout-v41",
+      "next_check": "Compare checkout error rates for versions v41 and v42 before choosing a recovery action.",
+      "challenge": "The rollout and access alert overlap in time. Compare version-level errors and review the approval record before linking them.",
+      "outcome": {
+        "summary": "The exercise revoked the compromised checkout session and restored the known-good configuration for service recovery.",
+        "lesson": "Verify session invalidation independently of service recovery. A successful checkout probe alone does not confirm that the compromised session was revoked.",
+        "evidence": [
+          "IAM-104",
+          "DEP-104",
+          "MET-104"
+        ]
+      }
+    },
+    {
+      "id": "checkout-repeat",
+      "title": "A similar checkout incident returns",
+      "summary": "A fresh replay presents a similar service problem and another confirmed synthetic session compromise.",
+      "service": "checkout",
+      "environment": "demo",
+      "pattern": "checkout-session-compromise",
+      "risk": "required",
+      "events": [
+        {
+          "time": "2026-12-18T11:11:00Z",
+          "title": "New checkout configuration rolls out",
+          "detail": "The checkout fixture moves from configuration v41 to v43.",
+          "kind": "signal",
+          "source": "Synthetic deploy record DEP-203"
+        },
+        {
+          "time": "2026-12-18T11:14:00Z",
+          "title": "Checkout errors rise again",
+          "detail": "The symptoms resemble the earlier exercise. The current checkout probe and session state are both available to the operator.",
+          "kind": "signal",
+          "source": "Synthetic service metric MET-203"
+        },
+        {
+          "time": "2026-12-18T11:15:00Z",
+          "title": "Second compromised session confirmed",
+          "detail": "The exercise controller confirms a different synthetic session requires containment.",
+          "kind": "security",
+          "source": "Synthetic identity evidence IAM-203"
+        }
+      ],
+      "signals": {
+        "confirmed_compromise": true,
+        "approval_status": "missing",
+        "config_changed": true
+      },
+      "active_config": "checkout-v43",
+      "known_good_config": "checkout-v41",
+      "next_check": "Review the current checkout probe and compare errors between v41 and v43.",
+      "challenge": "A recovered checkout probe supports service recovery. Review the separate session evidence before closing the security track.",
+      "outcome": {
+        "summary": "The recurring exercise checked checkout recovery and session invalidation separately.",
+        "lesson": "Record and verify both recovery outcomes before closing a combined security and service incident.",
+        "evidence": [
+          "IAM-203",
+          "DEP-203",
+          "MET-203"
+        ]
+      }
+    },
+    {
+      "id": "checkout-approved",
+      "title": "Approved checkout access change",
+      "summary": "A lookalike identity event appears during scheduled checkout maintenance.",
+      "service": "checkout",
+      "environment": "demo",
+      "pattern": "checkout-access-change",
+      "risk": "routine",
+      "events": [
+        {
+          "time": "2026-12-18T13:00:00Z",
+          "title": "Approved maintenance begins",
+          "detail": "The maintenance record lists the identity, checkout service, role, and review window for this synthetic change.",
+          "kind": "signal",
+          "source": "Synthetic approval APR-302"
+        },
+        {
+          "time": "2026-12-18T13:02:00Z",
+          "title": "Access event matches its approval",
+          "detail": "The activity matches the identity, service, role, and time window in the approved exercise record.",
+          "kind": "security",
+          "source": "Synthetic audit event IAM-302"
+        }
+      ],
+      "signals": {
+        "confirmed_compromise": false,
+        "approval_status": "valid",
+        "config_changed": false
+      },
+      "active_config": "checkout-v41",
+      "known_good_config": "checkout-v41",
+      "next_check": "Document the matching approval and continue normal checkout monitoring.",
+      "challenge": "Verify the approval scope and time window directly if the access event changes.",
+      "outcome": {
+        "summary": "The identity activity matched a valid approval.",
+        "lesson": "Check the current identity, service, role, and time window before escalating a lookalike event.",
+        "evidence": [
+          "IAM-302",
+          "APR-302"
+        ]
+      }
+    },
+    {
+      "id": "checkout-review",
+      "title": "Expired approval requires review",
+      "summary": "A checkout role change has an expired approval, and no evidence confirms a compromised session.",
+      "service": "checkout",
+      "environment": "demo",
+      "pattern": "checkout-access-change",
+      "risk": "review",
+      "events": [
+        {
+          "time": "2026-12-18T14:00:00Z",
+          "title": "Expected access window closes",
+          "detail": "The recorded maintenance approval expires at 14:00 UTC.",
+          "kind": "signal",
+          "source": "Synthetic approval APR-403"
+        },
+        {
+          "time": "2026-12-18T14:08:00Z",
+          "title": "Checkout access changes after approval expiry",
+          "detail": "The exercise contains an audit event past the expected window. The session is not confirmed compromised.",
+          "kind": "security",
+          "source": "Synthetic audit event IAM-403"
+        }
+      ],
+      "signals": {
+        "confirmed_compromise": false,
+        "approval_status": "expired",
+        "config_changed": false
+      },
+      "active_config": "checkout-v41",
+      "known_good_config": "checkout-v41",
+      "next_check": "Ask the security analyst to verify the expired access approval and preserve the audit record for review.",
+      "challenge": "An expired approval supports review. Check for a current approval or independent confirmation of compromise before containment.",
+      "outcome": {
+        "summary": "The out-of-window access change was routed for manual review.",
+        "lesson": "An earlier valid approval does not apply after its recorded expiry. Keep the access review and service diagnosis separate.",
+        "evidence": [
+          "IAM-403",
+          "APR-403"
+        ]
+      }
+    }
+  ]
+}

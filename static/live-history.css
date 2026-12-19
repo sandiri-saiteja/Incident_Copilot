@@ -1,0 +1,56 @@
+.live-history {
+  margin-top: 16px;
+  border-top: 1px solid #345355;
+}
+
+.live-history summary {
+  cursor: pointer;
+}
+
+.live-history > summary {
+  padding: 13px 0 3px;
+  color: #dce9e8;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.live-history .counter {
+  margin-inline-start: 6px;
+}
+
+.live-history-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.live-history-list > li {
+  padding: 10px 2px;
+  border-top: 1px solid #2a3a40;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.live-history-list time,
+.live-history-list p {
+  display: block;
+  margin: 4px 0 0;
+  color: #b4cbc9;
+  line-height: 1.45;
+}
+
+.live-history-list time,
+.live-history-list details[open] p {
+  margin-inline-start: 14px;
+}
+
+.live-history-list .live-origin {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 1.25;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+}
